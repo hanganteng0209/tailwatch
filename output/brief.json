@@ -1,0 +1,98 @@
+{
+  "tool": "TailWatch",
+  "source": "DEMO fixture (not live data)",
+  "universe": "CoinGecko category=solana-ecosystem, long tail (ex top-10)",
+  "top": [
+    {
+      "symbol": "TAIL14",
+      "name": "LongTail Token 14",
+      "price_usd": 10.808,
+      "change_24h_pct": 19.98,
+      "turnover": 0.5407,
+      "momentum": 22.87,
+      "score": 22.87
+    },
+    {
+      "symbol": "TAIL25",
+      "name": "LongTail Token 25",
+      "price_usd": 162.3041,
+      "change_24h_pct": 17.24,
+      "turnover": 0.5911,
+      "momentum": 22.14,
+      "score": 22.14
+    },
+    {
+      "symbol": "TAIL5",
+      "name": "LongTail Token 5",
+      "price_usd": 12.1433,
+      "change_24h_pct": 24.72,
+      "turnover": 0.4239,
+      "momentum": 25.73,
+      "score": 21.81
+    },
+    {
+      "symbol": "TAIL30",
+      "name": "LongTail Token 30",
+      "price_usd": 180.0627,
+      "change_24h_pct": 11.12,
+      "turnover": 0.5059,
+      "momentum": 18.13,
+      "score": 18.13
+    },
+    {
+      "symbol": "TAIL22",
+      "name": "LongTail Token 22",
+      "price_usd": 29.329,
+      "change_24h_pct": 6.12,
+      "turnover": 0.3305,
+      "momentum": 19.91,
+      "score": 13.16
+    },
+    {
+      "symbol": "TAIL28",
+      "name": "LongTail Token 28",
+      "price_usd": 89.4511,
+      "change_24h_pct": 23.2,
+      "turnover": 0.5628,
+      "momentum": 13.03,
+      "score": 13.03
+    },
+    {
+      "symbol": "TAIL13",
+      "name": "LongTail Token 13",
+      "price_usd": 190.6201,
+      "change_24h_pct": 9.7,
+      "turnover": 0.4174,
+      "momentum": 14.13,
+      "score": 11.8
+    },
+    {
+      "symbol": "TAIL4",
+      "name": "LongTail Token 4",
+      "price_usd": 91.2465,
+      "change_24h_pct": 3.96,
+      "turnover": 0.5056,
+      "momentum": 11.45,
+      "score": 11.45
+    },
+    {
+      "symbol": "TAIL9",
+      "name": "LongTail Token 9",
+      "price_usd": 109.8925,
+      "change_24h_pct": 19.56,
+      "turnover": 0.5312,
+      "momentum": 8.68,
+      "score": 8.68
+    },
+    {
+      "symbol": "TAIL27",
+      "name": "LongTail Token 27",
+      "price_usd": 5.5971,
+      "change_24h_pct": 12.7,
+      "turnover": 0.1749,
+      "momentum": 22.89,
+      "score": 8.01
+    }
+  ],
+  "note": "Score = momentum discounted by thin turnover. Not financial advice."
+}
