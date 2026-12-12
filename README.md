@@ -17,7 +17,8 @@ exists on mainnet via public JSON-RPC (read-only, no key).
 ## Run
 ```bash
 python3 src/tailwatch.py --demo                 # offline, labelled fixture
-COINGECKO_API_KEY=... python3 src/tailwatch.py  # live (Analyst: COINGECKO_PLAN=pro)
+python3 src/tailwatch.py                        # live, public endpoint (no key)
+COINGECKO_API_KEY=... python3 src/tailwatch.py  # live with key, higher limit (Analyst: COINGECKO_PLAN=pro)
 python3 src/tailwatch.py --demo --mint <SOLANA_MINT>
 python3 -m unittest discover -s tests -v
 ```

@@ -1,97 +1,97 @@
 {
   "tool": "TailWatch",
-  "source": "DEMO fixture (not live data)",
+  "source": "CoinGecko API live: /coins/markets?category=solana-ecosystem (public endpoint, no key)",
   "universe": "CoinGecko category=solana-ecosystem, long tail (ex top-10)",
   "top": [
     {
-      "symbol": "TAIL14",
-      "name": "LongTail Token 14",
-      "price_usd": 10.808,
-      "change_24h_pct": 19.98,
-      "turnover": 0.5407,
-      "momentum": 22.87,
-      "score": 22.87
+      "symbol": "WOO",
+      "name": "WOO",
+      "price_usd": 0.01255531,
+      "change_24h_pct": -5.17678,
+      "turnover": 1.7821,
+      "momentum": 21.73,
+      "score": 21.73
     },
     {
-      "symbol": "TAIL25",
-      "name": "LongTail Token 25",
-      "price_usd": 162.3041,
-      "change_24h_pct": 17.24,
-      "turnover": 0.5911,
-      "momentum": 22.14,
-      "score": 22.14
+      "symbol": "FIGHT",
+      "name": "FIGHT",
+      "price_usd": 0.03171132,
+      "change_24h_pct": -0.62078,
+      "turnover": 0.5299,
+      "momentum": 13.34,
+      "score": 13.34
     },
     {
-      "symbol": "TAIL5",
-      "name": "LongTail Token 5",
-      "price_usd": 12.1433,
-      "change_24h_pct": 24.72,
-      "turnover": 0.4239,
-      "momentum": 25.73,
-      "score": 21.81
+      "symbol": "APE",
+      "name": "ApeCoin",
+      "price_usd": 0.050966,
+      "change_24h_pct": -1.05506,
+      "turnover": 0.5981,
+      "momentum": 10.11,
+      "score": 10.11
     },
     {
-      "symbol": "TAIL30",
-      "name": "LongTail Token 30",
-      "price_usd": 180.0627,
-      "change_24h_pct": 11.12,
-      "turnover": 0.5059,
-      "momentum": 18.13,
-      "score": 18.13
+      "symbol": "RIF",
+      "name": "Rootstock Infrastructure Framework",
+      "price_usd": 0.03765323,
+      "change_24h_pct": 4.00821,
+      "turnover": 0.1954,
+      "momentum": 11.0,
+      "score": 4.3
     },
     {
-      "symbol": "TAIL22",
-      "name": "LongTail Token 22",
-      "price_usd": 29.329,
-      "change_24h_pct": 6.12,
-      "turnover": 0.3305,
-      "momentum": 19.91,
-      "score": 13.16
+      "symbol": "ZEREBRO",
+      "name": "Zerebro",
+      "price_usd": 0.02293616,
+      "change_24h_pct": 1.06326,
+      "turnover": 0.2118,
+      "momentum": 10.14,
+      "score": 4.3
     },
     {
-      "symbol": "TAIL28",
-      "name": "LongTail Token 28",
-      "price_usd": 89.4511,
-      "change_24h_pct": 23.2,
-      "turnover": 0.5628,
-      "momentum": 13.03,
-      "score": 13.03
+      "symbol": "STRK",
+      "name": "Starknet",
+      "price_usd": 0.04083813,
+      "change_24h_pct": -6.15813,
+      "turnover": 0.3791,
+      "momentum": 5.22,
+      "score": 3.96
     },
     {
-      "symbol": "TAIL13",
-      "name": "LongTail Token 13",
-      "price_usd": 190.6201,
-      "change_24h_pct": 9.7,
-      "turnover": 0.4174,
-      "momentum": 14.13,
-      "score": 11.8
+      "symbol": "JELLYJELLY",
+      "name": "Jelly-My-Jelly",
+      "price_usd": 0.052975,
+      "change_24h_pct": 0.8824,
+      "turnover": 0.0866,
+      "momentum": 22.41,
+      "score": 3.88
     },
     {
-      "symbol": "TAIL4",
-      "name": "LongTail Token 4",
-      "price_usd": 91.2465,
-      "change_24h_pct": 3.96,
-      "turnover": 0.5056,
-      "momentum": 11.45,
-      "score": 11.45
+      "symbol": "BIO",
+      "name": "Bio Protocol",
+      "price_usd": 0.01257666,
+      "change_24h_pct": 2.55999,
+      "turnover": 0.5286,
+      "momentum": 3.05,
+      "score": 3.05
     },
     {
-      "symbol": "TAIL9",
-      "name": "LongTail Token 9",
-      "price_usd": 109.8925,
-      "change_24h_pct": 19.56,
-      "turnover": 0.5312,
-      "momentum": 8.68,
-      "score": 8.68
+      "symbol": "GRASS",
+      "name": "Grass",
+      "price_usd": 0.334262,
+      "change_24h_pct": 11.3625,
+      "turnover": 0.0771,
+      "momentum": 16.19,
+      "score": 2.5
     },
     {
-      "symbol": "TAIL27",
-      "name": "LongTail Token 27",
-      "price_usd": 5.5971,
-      "change_24h_pct": 12.7,
-      "turnover": 0.1749,
-      "momentum": 22.89,
-      "score": 8.01
+      "symbol": "POPCAT",
+      "name": "Popcat",
+      "price_usd": 0.02539189,
+      "change_24h_pct": 5.70754,
+      "turnover": 0.1505,
+      "momentum": 7.64,
+      "score": 2.3
     }
   ],
   "note": "Score = momentum discounted by thin turnover. Not financial advice."

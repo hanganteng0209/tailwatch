@@ -30,13 +30,16 @@ def cg_headers(key):
         return {"x-cg-pro-api-key": key}
     return {"x-cg-demo-api-key": key}
 
-def fetch_markets(key, pages=2, per_page=100):
+def fetch_markets(key=None, pages=2, per_page=100):
+    # Key optional: /coins/markets also answers on the public endpoint
+    # (lower rate limit). With a key we send it for the higher Demo/Analyst
+    # limit; without one the live run still works instead of dying.
     rows = []
     for p in range(1, pages + 1):
         url = (f"{CG_BASE}/coins/markets?vs_currency=usd&category=solana-ecosystem"
                f"&order=market_cap_desc&per_page={per_page}&page={p}"
                f"&price_change_percentage=1h,24h,7d")
-        rows += http_json(url, cg_headers(key))
+        rows += http_json(url, cg_headers(key) if key else None)
     return rows
 
 def turnover(c):
@@ -109,11 +112,9 @@ def main(argv=None):
         source = "DEMO fixture (not live data)"
     else:
         key = os.environ.get("COINGECKO_API_KEY")
-        if not key:
-            print("Set COINGECKO_API_KEY (free Analyst claim for builders) or run --demo", file=sys.stderr)
-            return 2
         coins = fetch_markets(key)
-        source = "CoinGecko API live: /coins/markets?category=solana-ecosystem"
+        source = ("CoinGecko API live: /coins/markets?category=solana-ecosystem"
+                  + ("" if key else " (public endpoint, no key)"))
     rows = screen(coins, min_mcap=a.min_mcap)
     b = brief(rows, source)
     if a.mint:
