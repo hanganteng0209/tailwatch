@@ -20,6 +20,8 @@ python3 src/tailwatch.py --demo                 # offline, labelled fixture
 python3 src/tailwatch.py                        # live, public endpoint (no key)
 COINGECKO_API_KEY=... python3 src/tailwatch.py  # live with key, higher limit (Analyst: COINGECKO_PLAN=pro)
 python3 src/tailwatch.py --demo --mint <SOLANA_MINT>
+python3 src/tailwatch.py --onchain <SOLANA_MINT>   # RPC-first on-chain check
+SOLSCAN_API_KEY=... python3 src/tailwatch.py --onchain <SOLANA_MINT>
 python3 -m unittest discover -s tests -v
 ```
 Stdlib only, Python 3.10+. Registered builders claim free Analyst access via
@@ -33,5 +35,27 @@ the form linked on the hackathon page (form runs through ~12 Dec 23:59 UTC).
 ## Solana usage
 Universe is Solana-ecosystem tokens; `--mint` checks mint accounts on Solana
 mainnet via `getAccountInfo`. No transactions, no custody, read-only.
+
+## On-chain check (Race Update #2, Dec 2026)
+`--onchain <MINT>` runs an RPC-first, keyless check per mint:
+
+- `getAccountInfo` with `jsonParsed` → mint/freeze authority (null =
+  revoked), supply, decimals.
+- `getTokenLargestAccounts` → top-1/5/10 **largest-account share** of
+  supply. These are token accounts, not unique holders — pool vaults
+  and exchange wallets can sit in the top 10, so the output labels it
+  "largest-account share", never unqualified "holder concentration".
+- Public-RPC calls retry with backoff on HTTP 429/5xx; any failure is
+  recorded in `errors` and never fatal (same best-effort contract as
+  `--mint`).
+
+Optional Solscan: with `SOLSCAN_API_KEY` set, the check also calls
+Solscan Pro API v2.0 `token/meta` and reports the outcome as-is. On
+Solscan's official endpoint overview only the Chain/Network Analytics
+endpoints are marked Free for the free Level 1 key — token endpoints
+are not — so a 401/403 there is a real, reported result, not an error
+to hide. Without a key the Solscan call is skipped and the RPC check
+carries the result. `SOLANA_RPC` and `SOLSCAN_BASE` env vars override
+the endpoints.
 
 MIT. Not financial advice.

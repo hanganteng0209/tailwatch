@@ -4,95 +4,143 @@
   "universe": "CoinGecko category=solana-ecosystem, long tail (ex top-10)",
   "top": [
     {
-      "symbol": "WOO",
-      "name": "WOO",
-      "price_usd": 0.01255531,
-      "change_24h_pct": -5.17678,
-      "turnover": 1.7821,
-      "momentum": 21.73,
-      "score": 21.73
+      "symbol": "HOME",
+      "name": "HOME",
+      "price_usd": 0.00744408,
+      "change_24h_pct": 142.53268,
+      "turnover": 3.9317,
+      "momentum": 108.95,
+      "score": 108.95
     },
     {
-      "symbol": "FIGHT",
-      "name": "FIGHT",
-      "price_usd": 0.03171132,
-      "change_24h_pct": -0.62078,
-      "turnover": 0.5299,
-      "momentum": 13.34,
-      "score": 13.34
+      "symbol": "FRAX",
+      "name": "Frax (prev. FXS)",
+      "price_usd": 0.379179,
+      "change_24h_pct": 16.90303,
+      "turnover": 0.4853,
+      "momentum": 43.87,
+      "score": 42.58
     },
     {
-      "symbol": "APE",
-      "name": "ApeCoin",
-      "price_usd": 0.050966,
-      "change_24h_pct": -1.05506,
-      "turnover": 0.5981,
-      "momentum": 10.11,
-      "score": 10.11
-    },
-    {
-      "symbol": "RIF",
-      "name": "Rootstock Infrastructure Framework",
-      "price_usd": 0.03765323,
-      "change_24h_pct": 4.00821,
-      "turnover": 0.1954,
-      "momentum": 11.0,
-      "score": 4.3
-    },
-    {
-      "symbol": "ZEREBRO",
-      "name": "Zerebro",
-      "price_usd": 0.02293616,
-      "change_24h_pct": 1.06326,
-      "turnover": 0.2118,
-      "momentum": 10.14,
-      "score": 4.3
+      "symbol": "META",
+      "name": "MetaDAO",
+      "price_usd": 2.26,
+      "change_24h_pct": 27.91383,
+      "turnover": 0.8522,
+      "momentum": 18.91,
+      "score": 18.91
     },
     {
       "symbol": "STRK",
       "name": "Starknet",
-      "price_usd": 0.04083813,
-      "change_24h_pct": -6.15813,
-      "turnover": 0.3791,
-      "momentum": 5.22,
-      "score": 3.96
+      "price_usd": 0.050013,
+      "change_24h_pct": -0.24174,
+      "turnover": 0.5078,
+      "momentum": 8.41,
+      "score": 8.41
     },
     {
-      "symbol": "JELLYJELLY",
-      "name": "Jelly-My-Jelly",
-      "price_usd": 0.052975,
-      "change_24h_pct": 0.8824,
-      "turnover": 0.0866,
-      "momentum": 22.41,
-      "score": 3.88
+      "symbol": "BIRB",
+      "name": "Moonbirds",
+      "price_usd": 0.089143,
+      "change_24h_pct": 5.90839,
+      "turnover": 0.2256,
+      "momentum": 14.09,
+      "score": 6.36
     },
     {
-      "symbol": "BIO",
-      "name": "Bio Protocol",
-      "price_usd": 0.01257666,
-      "change_24h_pct": 2.55999,
-      "turnover": 0.5286,
-      "momentum": 3.05,
-      "score": 3.05
+      "symbol": "ARX",
+      "name": "Arcium",
+      "price_usd": 0.22861,
+      "change_24h_pct": 10.02676,
+      "turnover": 0.1327,
+      "momentum": 19.22,
+      "score": 5.1
     },
     {
-      "symbol": "GRASS",
-      "name": "Grass",
-      "price_usd": 0.334262,
-      "change_24h_pct": 11.3625,
-      "turnover": 0.0771,
-      "momentum": 16.19,
-      "score": 2.5
+      "symbol": "HYPE",
+      "name": "Wormhole Bridged HYPE",
+      "price_usd": 67.32,
+      "change_24h_pct": 1.91481,
+      "turnover": 0.4634,
+      "momentum": 3.11,
+      "score": 2.88
     },
     {
-      "symbol": "POPCAT",
-      "name": "Popcat",
-      "price_usd": 0.02539189,
-      "change_24h_pct": 5.70754,
-      "turnover": 0.1505,
-      "momentum": 7.64,
-      "score": 2.3
+      "symbol": "USELESS",
+      "name": "Useless Coin",
+      "price_usd": 0.123571,
+      "change_24h_pct": -7.31889,
+      "turnover": 0.1212,
+      "momentum": 10.61,
+      "score": 2.57
+    },
+    {
+      "symbol": "NEET",
+      "name": "Not in Employment, Education, or Training",
+      "price_usd": 0.0261532,
+      "change_24h_pct": 11.38472,
+      "turnover": 0.0366,
+      "momentum": 20.43,
+      "score": 1.5
+    },
+    {
+      "symbol": "GOOGLON",
+      "name": "Alphabet Class A (Ondo Tokenized Stock)",
+      "price_usd": 294.83,
+      "change_24h_pct": 3.46106,
+      "turnover": 0.133,
+      "momentum": 4.3,
+      "score": 1.14
     }
   ],
-  "note": "Score = momentum discounted by thin turnover. Not financial advice."
+  "note": "Score = momentum discounted by thin turnover. Not financial advice.",
+  "onchain_checks": [
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "exists": true,
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": 564602980175,
+      "slot": 484248122,
+      "errors": [
+        "getTokenLargestAccounts: HTTP Error 429: Too Many Requests"
+      ],
+      "mint_authority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+      "mint_authority_revoked": false,
+      "freeze_authority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+      "freeze_authority_revoked": false,
+      "supply_raw": 8271165394747753,
+      "decimals": 6,
+      "supply_ui": 8271165394.747753,
+      "is_initialized": true,
+      "solscan": {
+        "attempted": false,
+        "available": false,
+        "note": "SOLSCAN_API_KEY not set \u2014 Solscan call skipped; RPC-first check carries the result"
+      }
+    },
+    {
+      "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+      "exists": true,
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": 1461600,
+      "slot": 484248204,
+      "errors": [
+        "getTokenLargestAccounts: HTTP Error 429: Too Many Requests"
+      ],
+      "mint_authority": "FvULawNPGBbuwYus74ECaQoV1oH9Tk6XPN7VPN51NYds",
+      "mint_authority_revoked": false,
+      "freeze_authority": null,
+      "freeze_authority_revoked": true,
+      "supply_raw": 38391300609125747,
+      "decimals": 9,
+      "supply_ui": 38391300.60912575,
+      "is_initialized": true,
+      "solscan": {
+        "attempted": false,
+        "available": false,
+        "note": "SOLSCAN_API_KEY not set \u2014 Solscan call skipped; RPC-first check carries the result"
+      }
+    }
+  ]
 }
