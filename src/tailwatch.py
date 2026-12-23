@@ -7,7 +7,15 @@ Stdlib only. Live mode needs COINGECKO_API_KEY (free Analyst claim for
 registered builders); --demo runs offline on a labelled fixture.
 Solana usage: optional mint verification via public Solana JSON-RPC
 (getAccountInfo) for watchlist mints — no key, read-only.
-Race Update #2 (Dec 2026): --onchain adds an RPC-first on-chain check
+Race Update #2 (Dec 2026): --birdeye cross-checks the top-10 turnover
+discount against Birdeye token_overview (liquidity, uniqueWallet24h,
+buy/sell volume) behind BIRDEYE_API_KEY — the free Standard tier is
+30,000 CU/month at 1 req/s and token_overview is ~30 CU, so a top-10
+run costs ~300 CU; without a key the check is skipped and recorded
+as-is (unauthenticated REST returned HTTP 401 on 23 Dec 2026; no
+account is created and no plan is bought by this tool). The Birdeye
+MCP server is a proxy to the same REST API, so REST is the same data.
+--onchain adds an RPC-first on-chain check
 (mint/freeze authority + largest-account share via getTokenLargestAccounts),
 keyless, plus an optional Solscan Pro API call behind SOLSCAN_API_KEY.
 On Solscan's official endpoint overview only the Chain/Network Analytics
@@ -22,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CG_BASE = os.environ.get("COINGECKO_BASE", "https://api.coingecko.com/api/v3")
 SOLANA_RPC = os.environ.get("SOLANA_RPC", "https://api.mainnet-beta.solana.com")
 SOLSCAN_BASE = os.environ.get("SOLSCAN_BASE", "https://pro-api.solscan.io/v2.0")
+BIRDEYE_BASE = os.environ.get("BIRDEYE_BASE", "https://public-api.birdeye.so")
 
 def http_json(url, headers=None, payload=None, timeout=20):
     data = json.dumps(payload).encode() if payload is not None else None
@@ -247,6 +256,151 @@ def verify_mint(mint):
     except Exception as e:  # network is best-effort, never fatal
         return {"mint": mint, "exists": None, "error": str(e)}
 
+def parse_birdeye_overview(data):
+    """Extract the signal fields from a Birdeye token_overview payload.
+
+    Field names per Birdeye docs (mixed casing is documented): liquidity,
+    uniqueWallet24h, vBuy24hUSD / vSell24hUSD, v24hUSD, mc (newer payloads
+    also carry marketCap), holder. Missing fields stay None — never
+    invented. Accepts either the full {success, data} envelope or data.
+    """
+    d = (data or {}).get("data", data) or {}
+    def num(*keys):
+        for k in keys:
+            v = d.get(k)
+            if isinstance(v, (int, float)):
+                return v
+        return None
+    buy, sell = num("vBuy24hUSD"), num("vSell24hUSD")
+    vol = num("v24hUSD")
+    if vol is None and buy is not None and sell is not None:
+        vol = buy + sell
+    return {"liquidity_usd": num("liquidity"),
+            "unique_wallet_24h": num("uniqueWallet24h"),
+            "buy_volume_24h_usd": buy, "sell_volume_24h_usd": sell,
+            "volume_24h_usd": vol,
+            "market_cap_usd": num("mc", "marketCap"),
+            "holder": num("holder"), "price_usd": num("price")}
+
+def birdeye_verdict(cg_turnover, overview, cg_market_cap=None):
+    """Compare CoinGecko turnover with Birdeye liquidity/activity.
+
+    Heuristic screen, thresholds stated plainly: CoinGecko side is
+    "thin" when turnover < 0.05 (the score already discounts below
+    0.5). Birdeye side is "thin" when liquidity < 5% of market cap
+    or fewer than 100 unique wallets traded in 24h. Both thin ->
+    confirms_thin; neither thin -> confirms_liquid; split ->
+    disagrees; missing Birdeye fields -> insufficient_data.
+    """
+    mc = overview.get("market_cap_usd") or cg_market_cap
+    liq = overview.get("liquidity_usd")
+    uniq = overview.get("unique_wallet_24h")
+    liq_ratio = round(liq / mc, 6) if liq is not None and mc else None
+    vol = overview.get("volume_24h_usd")
+    vol_turnover = round(vol / mc, 6) if vol is not None and mc else None
+    thin_cg = cg_turnover is not None and cg_turnover < 0.05
+    signals = []
+    if liq_ratio is not None:
+        signals.append(liq_ratio < 0.05)
+    if uniq is not None:
+        signals.append(uniq < 100)
+    if not signals:
+        verdict = "insufficient_data"
+    else:
+        thin_birdeye = any(signals)
+        if thin_cg and thin_birdeye:
+            verdict = "confirms_thin"
+        elif not thin_cg and not thin_birdeye:
+            verdict = "confirms_liquid"
+        else:
+            verdict = "disagrees"
+    return {"verdict": verdict, "liquidity_to_mcap": liq_ratio,
+            "birdeye_volume_turnover": vol_turnover,
+            "cg_turnover": cg_turnover}
+
+def birdeye_token_overview(mint, key=None):
+    """One Birdeye token_overview call (best-effort, ~30 CU).
+
+    Only attempted with a key. A 401/403 is recorded as-is — the free
+    tier needs a free account key; this tool never creates an account
+    or buys a plan.
+    """
+    if not key:
+        return {"attempted": False, "available": False,
+                "note": "BIRDEYE_API_KEY not set — Birdeye call skipped; "
+                        "unauthenticated REST returned HTTP 401 on "
+                        "23 Dec 2026 (free Standard tier needs a free "
+                        "account key; none created, no plan purchased)"}
+    url = f"{BIRDEYE_BASE}/defi/token_overview?address={mint}"
+    try:
+        r = http_json(url, headers={"X-API-KEY": key, "x-chain": "solana"})
+        return {"attempted": True, "available": True,
+                "endpoint": "defi/token_overview",
+                "overview": parse_birdeye_overview(r)}
+    except urllib.error.HTTPError as e:
+        return {"attempted": True, "available": False, "status": e.code,
+                "endpoint": "defi/token_overview",
+                "note": f"Birdeye token_overview returned HTTP {e.code} "
+                        "(recorded as-is; no paid plan purchased)"}
+    except Exception as e:
+        return {"attempted": True, "available": False,
+                "endpoint": "defi/token_overview", "error": str(e)}
+
+def resolve_solana_mint(coin_id, cg_key=None):
+    """CoinGecko coin detail -> platforms.solana mint (best-effort)."""
+    try:
+        r = http_json(f"{CG_BASE}/coins/{coin_id}?localization=false"
+                      "&tickers=false&market_data=false"
+                      "&community_data=false&developer_data=false",
+                      cg_headers(cg_key) if cg_key else None)
+        return (r.get("platforms") or {}).get("solana") or None, None
+    except Exception as e:
+        return None, str(e)
+
+def birdeye_crosscheck(rows, key=None, cg_key=None, limit=10, sleep=time.sleep):
+    """Cross-check the top `limit` screened rows against Birdeye.
+
+    Paces Birdeye calls at >=1.1s (free tier: 1 req/s). Without a key
+    no network calls are made at all and every row records the skip —
+    mint resolution is not wasted on a check that cannot run.
+    """
+    out = []
+    for c in rows[:limit]:
+        entry = {"symbol": c["symbol"].upper(), "name": c["name"],
+                 "cg_turnover": c["_turnover"], "cg_score": c["_score"],
+                 "cg_market_cap_usd": c.get("market_cap")}
+        if not key:
+            entry["birdeye"] = birdeye_token_overview(None, key=None)
+            entry["verdict"] = "not_checked_no_key"
+            out.append(entry)
+            continue
+        mint, err = resolve_solana_mint(c["id"], cg_key)
+        entry["mint"] = mint
+        if not mint:
+            entry["verdict"] = "no_solana_mint_resolved"
+            if err:
+                entry["mint_error"] = err
+            out.append(entry)
+            continue
+        res = birdeye_token_overview(mint, key=key)
+        entry["birdeye"] = res
+        if res.get("available"):
+            entry.update(birdeye_verdict(c["_turnover"], res["overview"],
+                                         c.get("market_cap")))
+        else:
+            entry["verdict"] = "birdeye_unavailable"
+        out.append(entry)
+        sleep(1.1)  # free tier: 1 request/second
+    summary = {}
+    for e in out:
+        summary[e["verdict"]] = summary.get(e["verdict"], 0) + 1
+    return {"checked": len(out), "summary": summary, "tokens": out,
+            "note": "Birdeye token_overview ~30 CU/call; top-10 run "
+                    "~300 CU of the free 30,000 CU/month. Verdict "
+                    "thresholds are stated in birdeye_verdict(). "
+                    "Screen, not financial advice."}
+
+
 def brief(rows, source):
     top = rows[:10]
     return {"tool": "TailWatch", "source": source,
@@ -279,6 +433,11 @@ def main(argv=None):
                     help="Solana mint for the RPC-first on-chain check "
                          "(authority + largest-account share; repeatable). "
                          "Optional Solscan call runs when SOLSCAN_API_KEY is set")
+    ap.add_argument("--birdeye", action="store_true",
+                    help="cross-check top-10 turnover vs Birdeye "
+                         "token_overview (liquidity, unique wallets, "
+                         "buy/sell volume); runs when BIRDEYE_API_KEY "
+                         "is set, otherwise recorded as skipped")
     ap.add_argument("--min-mcap", type=float, default=100_000)
     a = ap.parse_args(argv)
     if a.demo:
@@ -295,6 +454,10 @@ def main(argv=None):
         b["mint_checks"] = [verify_mint(m) for m in a.mint]
     if a.onchain:
         b["onchain_checks"] = [onchain_check(m) for m in a.onchain]
+    if a.birdeye:
+        b["birdeye_crosscheck"] = birdeye_crosscheck(
+            rows, key=os.environ.get("BIRDEYE_API_KEY"),
+            cg_key=os.environ.get("COINGECKO_API_KEY"))
     out = ROOT / "output"; out.mkdir(exist_ok=True)
     (out / "brief.json").write_text(json.dumps(b, indent=2))
     (out / "dashboard.html").write_text(render_html(b))

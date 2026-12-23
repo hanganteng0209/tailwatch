@@ -21,6 +21,7 @@ python3 src/tailwatch.py                        # live, public endpoint (no key)
 COINGECKO_API_KEY=... python3 src/tailwatch.py  # live with key, higher limit (Analyst: COINGECKO_PLAN=pro)
 python3 src/tailwatch.py --demo --mint <SOLANA_MINT>
 python3 src/tailwatch.py --onchain <SOLANA_MINT>   # RPC-first on-chain check
+python3 src/tailwatch.py --birdeye                 # Birdeye cross-check (needs BIRDEYE_API_KEY)
 SOLSCAN_API_KEY=... python3 src/tailwatch.py --onchain <SOLANA_MINT>
 python3 -m unittest discover -s tests -v
 ```
@@ -57,5 +58,20 @@ are not — so a 401/403 there is a real, reported result, not an error
 to hide. Without a key the Solscan call is skipped and the RPC check
 carries the result. `SOLANA_RPC` and `SOLSCAN_BASE` env vars override
 the endpoints.
+
+## Birdeye cross-check (Race Update #2, Dec 2026)
+`--birdeye` cross-checks the top-10 turnover discount against Birdeye
+`GET /defi/token_overview` (liquidity, `uniqueWallet24h`, buy/sell
+volume), resolving each token's Solana mint from CoinGecko first.
+Verdicts: `confirms_thin` / `confirms_liquid` / `disagrees` /
+`insufficient_data`, with thresholds stated in `birdeye_verdict()`
+(CoinGecko thin = turnover < 0.05; Birdeye thin = liquidity < 5% of
+mcap or < 100 unique wallets/24h). Calls pace at >=1.1s (free
+Standard tier: 30,000 CU/month, 1 req/s; token_overview ~30 CU, so a
+top-10 run is ~300 CU). The Birdeye MCP server proxies this same REST
+API, so REST is the same data. Without `BIRDEYE_API_KEY` the check is
+skipped and recorded as-is — unauthenticated REST returned HTTP 401
+on 23 Dec 2026; the free tier needs a free account key, and this tool
+never creates an account or buys a plan.
 
 MIT. Not financial advice.

@@ -98,3 +98,59 @@ class Onchain(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# --- Race Update #2: Birdeye cross-check fixtures (offline) ---
+
+class Birdeye(unittest.TestCase):
+    def test_parse_overview_fields(self):
+        o = tw.parse_birdeye_overview({"success": True, "data": {
+            "liquidity": 50000, "uniqueWallet24h": 42,
+            "vBuy24hUSD": 1000, "vSell24hUSD": 500, "mc": 2000000,
+            "holder": 1234, "price": 0.5}})
+        self.assertEqual(o["liquidity_usd"], 50000)
+        self.assertEqual(o["unique_wallet_24h"], 42)
+        self.assertEqual(o["volume_24h_usd"], 1500)  # buy+sell fallback
+        self.assertEqual(o["market_cap_usd"], 2000000)
+        # missing fields stay None, never invented
+        o2 = tw.parse_birdeye_overview({"data": {}})
+        self.assertIsNone(o2["liquidity_usd"])
+        self.assertIsNone(o2["unique_wallet_24h"])
+
+    def test_verdicts(self):
+        thin = {"liquidity_usd": 10000, "unique_wallet_24h": 30,
+                "volume_24h_usd": 2000, "market_cap_usd": 1000000}
+        self.assertEqual(tw.birdeye_verdict(0.01, thin)["verdict"],
+                         "confirms_thin")
+        liquid = {"liquidity_usd": 400000, "unique_wallet_24h": 5000,
+                  "volume_24h_usd": 300000, "market_cap_usd": 1000000}
+        v = tw.birdeye_verdict(0.30, liquid)
+        self.assertEqual(v["verdict"], "confirms_liquid")
+        self.assertEqual(v["liquidity_to_mcap"], 0.4)
+        self.assertEqual(v["birdeye_volume_turnover"], 0.3)
+        # CoinGecko says liquid, Birdeye says thin -> disagreement kept
+        self.assertEqual(tw.birdeye_verdict(0.30, thin)["verdict"],
+                         "disagrees")
+        empty = {"liquidity_usd": None, "unique_wallet_24h": None,
+                 "volume_24h_usd": None, "market_cap_usd": None}
+        self.assertEqual(tw.birdeye_verdict(0.01, empty)["verdict"],
+                         "insufficient_data")
+
+    def test_no_key_skips_without_network(self):
+        rows = [{"symbol": "abc", "name": "ABC", "_turnover": 0.01,
+                 "_score": 1.0, "market_cap": 10**6, "id": "abc"}]
+        with mock.patch.object(tw, "http_json",
+                               side_effect=AssertionError("network!")):
+            out = tw.birdeye_crosscheck(rows, key=None)
+        self.assertEqual(out["summary"], {"not_checked_no_key": 1})
+        self.assertFalse(out["tokens"][0]["birdeye"]["attempted"])
+
+    def test_401_degrades_honestly(self):
+        err = urllib.error.HTTPError(
+            "https://public-api.birdeye.so/defi/token_overview",
+            401, "Unauthorized", None, None)
+        with mock.patch.object(tw, "http_json", side_effect=err):
+            out = tw.birdeye_token_overview("SomeMint", key="free-key")
+        self.assertTrue(out["attempted"])
+        self.assertFalse(out["available"])
+        self.assertEqual(out["status"], 401)
+        self.assertIn("no paid plan purchased", out["note"])

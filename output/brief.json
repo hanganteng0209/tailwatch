@@ -6,92 +6,92 @@
     {
       "symbol": "HOME",
       "name": "HOME",
-      "price_usd": 0.00744408,
-      "change_24h_pct": 142.53268,
-      "turnover": 3.9317,
-      "momentum": 108.95,
-      "score": 108.95
+      "price_usd": 0.0071942,
+      "change_24h_pct": 14.31256,
+      "turnover": 3.1761,
+      "momentum": 49.36,
+      "score": 49.36
     },
     {
-      "symbol": "FRAX",
-      "name": "Frax (prev. FXS)",
-      "price_usd": 0.379179,
-      "change_24h_pct": 16.90303,
-      "turnover": 0.4853,
-      "momentum": 43.87,
-      "score": 42.58
-    },
-    {
-      "symbol": "META",
-      "name": "MetaDAO",
-      "price_usd": 2.26,
-      "change_24h_pct": 27.91383,
-      "turnover": 0.8522,
-      "momentum": 18.91,
-      "score": 18.91
+      "symbol": "ZEC",
+      "name": "OmniBridge Bridged Zcash (Solana)",
+      "price_usd": 738.1,
+      "change_24h_pct": 21.86983,
+      "turnover": 1.008,
+      "momentum": 17.08,
+      "score": 17.08
     },
     {
       "symbol": "STRK",
       "name": "Starknet",
-      "price_usd": 0.050013,
-      "change_24h_pct": -0.24174,
-      "turnover": 0.5078,
-      "momentum": 8.41,
-      "score": 8.41
+      "price_usd": 0.054804,
+      "change_24h_pct": 13.95397,
+      "turnover": 0.5197,
+      "momentum": 15.11,
+      "score": 15.11
     },
     {
-      "symbol": "BIRB",
-      "name": "Moonbirds",
-      "price_usd": 0.089143,
-      "change_24h_pct": 5.90839,
-      "turnover": 0.2256,
-      "momentum": 14.09,
-      "score": 6.36
-    },
-    {
-      "symbol": "ARX",
-      "name": "Arcium",
-      "price_usd": 0.22861,
-      "change_24h_pct": 10.02676,
-      "turnover": 0.1327,
-      "momentum": 19.22,
-      "score": 5.1
+      "symbol": "FRAX",
+      "name": "Frax (prev. FXS)",
+      "price_usd": 0.369363,
+      "change_24h_pct": 9.28808,
+      "turnover": 0.1747,
+      "momentum": 11.75,
+      "score": 4.11
     },
     {
       "symbol": "HYPE",
       "name": "Wormhole Bridged HYPE",
-      "price_usd": 67.32,
-      "change_24h_pct": 1.91481,
-      "turnover": 0.4634,
-      "momentum": 3.11,
-      "score": 2.88
+      "price_usd": 66.16,
+      "change_24h_pct": 2.47304,
+      "turnover": 0.6151,
+      "momentum": 3.73,
+      "score": 3.73
     },
     {
-      "symbol": "USELESS",
-      "name": "Useless Coin",
-      "price_usd": 0.123571,
-      "change_24h_pct": -7.31889,
-      "turnover": 0.1212,
-      "momentum": 10.61,
-      "score": 2.57
+      "symbol": "BIO",
+      "name": "Bio Protocol",
+      "price_usd": 0.01233933,
+      "change_24h_pct": 5.79166,
+      "turnover": 0.2275,
+      "momentum": 6.77,
+      "score": 3.08
     },
     {
-      "symbol": "NEET",
-      "name": "Not in Employment, Education, or Training",
-      "price_usd": 0.0261532,
-      "change_24h_pct": 11.38472,
-      "turnover": 0.0366,
-      "momentum": 20.43,
-      "score": 1.5
+      "symbol": "CHZ",
+      "name": "Chiliz",
+      "price_usd": 0.00655327,
+      "change_24h_pct": 4.19489,
+      "turnover": 0.5416,
+      "momentum": 2.22,
+      "score": 2.22
+    },
+    {
+      "symbol": "WSOL",
+      "name": "Wrapped SOL",
+      "price_usd": 58.24,
+      "change_24h_pct": 1.29911,
+      "turnover": 0.3785,
+      "momentum": 2.68,
+      "score": 2.03
     },
     {
       "symbol": "GOOGLON",
       "name": "Alphabet Class A (Ondo Tokenized Stock)",
-      "price_usd": 294.83,
-      "change_24h_pct": 3.46106,
-      "turnover": 0.133,
-      "momentum": 4.3,
-      "score": 1.14
+      "price_usd": 290.11,
+      "change_24h_pct": -0.36255,
+      "turnover": 0.3177,
+      "momentum": 3.19,
+      "score": 2.03
+    },
+    {
+      "symbol": "BIRB",
+      "name": "Moonbirds",
+      "price_usd": 0.082674,
+      "change_24h_pct": -5.62306,
+      "turnover": 0.274,
+      "momentum": 3.7,
+      "score": 2.03
     }
   ],
   "note": "Score = momentum discounted by thin turnover. Not financial advice.",
@@ -100,8 +100,8 @@
       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "exists": true,
       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-      "lamports": 564602980175,
-      "slot": 484248122,
+      "lamports": 564635535175,
+      "slot": 484828040,
       "errors": [
         "getTokenLargestAccounts: HTTP Error 429: Too Many Requests"
       ],
@@ -109,9 +109,9 @@
       "mint_authority_revoked": false,
       "freeze_authority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
       "freeze_authority_revoked": false,
-      "supply_raw": 8271165394747753,
+      "supply_raw": 8142794233300899,
       "decimals": 6,
-      "supply_ui": 8271165394.747753,
+      "supply_ui": 8142794233.300899,
       "is_initialized": true,
       "solscan": {
         "attempted": false,
@@ -124,7 +124,7 @@
       "exists": true,
       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
       "lamports": 1461600,
-      "slot": 484248204,
+      "slot": 484828122,
       "errors": [
         "getTokenLargestAccounts: HTTP Error 429: Too Many Requests"
       ],
@@ -132,9 +132,9 @@
       "mint_authority_revoked": false,
       "freeze_authority": null,
       "freeze_authority_revoked": true,
-      "supply_raw": 38391300609125747,
+      "supply_raw": 38397429038667647,
       "decimals": 9,
-      "supply_ui": 38391300.60912575,
+      "supply_ui": 38397429.03866765,
       "is_initialized": true,
       "solscan": {
         "attempted": false,
@@ -142,5 +142,144 @@
         "note": "SOLSCAN_API_KEY not set \u2014 Solscan call skipped; RPC-first check carries the result"
       }
     }
-  ]
+  ],
+  "birdeye_crosscheck": {
+    "checked": 10,
+    "summary": {
+      "not_checked_no_key": 10
+    },
+    "tokens": [
+      {
+        "symbol": "HOME",
+        "name": "HOME",
+        "cg_turnover": 3.1761,
+        "cg_score": 49.36,
+        "cg_market_cap_usd": 31738780,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "ZEC",
+        "name": "OmniBridge Bridged Zcash (Solana)",
+        "cg_turnover": 1.008,
+        "cg_score": 17.08,
+        "cg_market_cap_usd": 73390246,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "STRK",
+        "name": "Starknet",
+        "cg_turnover": 0.5197,
+        "cg_score": 15.11,
+        "cg_market_cap_usd": 442733802,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "FRAX",
+        "name": "Frax (prev. FXS)",
+        "cg_turnover": 0.1747,
+        "cg_score": 4.11,
+        "cg_market_cap_usd": 42821353,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Wormhole Bridged HYPE",
+        "cg_turnover": 0.6151,
+        "cg_score": 3.73,
+        "cg_market_cap_usd": 56720014,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "BIO",
+        "name": "Bio Protocol",
+        "cg_turnover": 0.2275,
+        "cg_score": 3.08,
+        "cg_market_cap_usd": 26457854,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "CHZ",
+        "name": "Chiliz",
+        "cg_turnover": 0.5416,
+        "cg_score": 2.22,
+        "cg_market_cap_usd": 70018540,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "WSOL",
+        "name": "Wrapped SOL",
+        "cg_turnover": 0.3785,
+        "cg_score": 2.03,
+        "cg_market_cap_usd": 817208253,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "GOOGLON",
+        "name": "Alphabet Class A (Ondo Tokenized Stock)",
+        "cg_turnover": 0.3177,
+        "cg_score": 2.03,
+        "cg_market_cap_usd": 23632578,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      },
+      {
+        "symbol": "BIRB",
+        "name": "Moonbirds",
+        "cg_turnover": 0.274,
+        "cg_score": 2.03,
+        "cg_market_cap_usd": 23562710,
+        "birdeye": {
+          "attempted": false,
+          "available": false,
+          "note": "BIRDEYE_API_KEY not set \u2014 Birdeye call skipped; unauthenticated REST returned HTTP 401 on 23 Dec 2026 (free Standard tier needs a free account key; none created, no plan purchased)"
+        },
+        "verdict": "not_checked_no_key"
+      }
+    ],
+    "note": "Birdeye token_overview ~30 CU/call; top-10 run ~300 CU of the free 30,000 CU/month. Verdict thresholds are stated in birdeye_verdict(). Screen, not financial advice."
+  }
 }
